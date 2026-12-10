@@ -9,16 +9,13 @@ const PRECACHE_URLS = [
   './version.json',
   './icon/icon-192.png',
   './icon/icon-512.png',
-  './icon/apple-touch-icon.png',
-  './js/app-core.js',
-  './js/mod-chimie.js',
-  './js/mod-physique.js'
+  './icon/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_STATIC)
-      .then(cache => cache.addAll(PRECACHE_URLS))
+      .then(cache => Promise.all(PRECACHE_URLS.map(url => cache.add(url).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
